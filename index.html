@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Free All-in-One Document & Image Converter | PDF, JPG, PNG, Exam Resizer</title>
-  <meta name="description" content="Free online tool to convert Images to PDF, Merge PDFs, convert JPG/PNG/WEBP, and compress photos under 50KB for SSC, UPSC & Passport forms. 100% private browser conversion." />
+  <meta name="description" content="Free online tool to convert Images to PDF, Merge PDFs, convert JPG/PNG/WEBP, and compress photos under 50KB for SSC, UPSC & Passport forms." />
   <script src="https://unpkg.com"></script>
   <script src="https://telegram.org"></script>
   <style>
@@ -40,17 +40,15 @@
 </header>
 
 <div class="container">
-  <!-- TOP AD SLOT: Paste Monetag / Adsterra / AdSense script here later -->
-  <div class="ad-box" id="ad-slot-top">Advertisement Space (Ready for Ad Network Code)</div>
+  <div class="ad-box" id="ad-slot-top">Advertisement Space</div>
 
   <div class="tabs">
     <button class="tab-btn active" onclick="openTab('img2pdf', this)">🖼️ Images → PDF</button>
     <button class="tab-btn" onclick="openTab('mergepdf', this)">📑 Merge PDFs</button>
-    <button class="tab-btn" onclick="openTab('compress', this)">🇮🇳 <50KB Exam Photo</button>
+    <button class="tab-btn" onclick="openTab('compress', this)">🇮🇳 &lt;50KB Exam Photo</button>
     <button class="tab-btn" onclick="openTab('imgconv', this)">🔄 JPG / PNG / WEBP</button>
   </div>
 
-  <!-- TOOL 1: IMAGES TO PDF -->
   <div id="img2pdf" class="card active">
     <h2>Convert Multiple Images to Single PDF</h2>
     <p>Select one or more JPG/PNG photos to combine into a clean PDF document.</p>
@@ -61,7 +59,6 @@
     <div class="status" id="status-img2pdf"></div>
   </div>
 
-  <!-- TOOL 2: MERGE PDFS -->
   <div id="mergepdf" class="card">
     <h2>Merge Multiple PDF Files into One</h2>
     <p>Select 2 or more PDF files to combine them into a single PDF instantly.</p>
@@ -72,7 +69,6 @@
     <div class="status" id="status-merge"></div>
   </div>
 
-  <!-- TOOL 3: <50KB EXAM PHOTO COMPRESSOR -->
   <div id="compress" class="card">
     <h2>Compress Photo Under Target KB (SSC / UPSC / Forms)</h2>
     <p>Shrink large camera photos to exact KB limits required by online government portals.</p>
@@ -85,7 +81,6 @@
     <div class="status" id="status-comp"></div>
   </div>
 
-  <!-- TOOL 4: IMAGE FORMAT CONVERTER -->
   <div id="imgconv" class="card">
     <h2>Convert Image Format (JPG ↔ PNG ↔ WEBP)</h2>
     <p>Switch any image between PNG, JPG, and WEBP formats with zero quality loss.</p>
@@ -102,13 +97,11 @@
     <div class="status" id="status-conv"></div>
   </div>
 
-  <!-- CROSS-PROMOTION TO YOUR PAID TELEGRAM BOT -->
   <div class="promo-banner">
     ✨ Need AI Background Removal + White Studio Background + Name/Date Strip?<br/>
     <a href="https://t.me" target="_blank">👉 Open @digital_store_99_bot on Telegram</a>
   </div>
 
-  <!-- BOTTOM AD SLOT -->
   <div class="ad-box" id="ad-slot-bottom" style="margin-top:18px;">Advertisement Space</div>
 </div>
 
@@ -201,3 +194,14 @@
             quality -= 0.1;
             attempt();
           }
+        }, 'image/jpeg', quality);
+      }
+      attempt();
+    };
+    img.src = URL.createObjectURL(file);
+  }
+
+  function convertImageFormat() {
+    const file = document.getElementById('conv-file').files[0];
+    const mime = document.getElementById('conv-format').value;
+    const status = document.getElementById('status-conv');
