@@ -205,3 +205,20 @@
     const file = document.getElementById('conv-file').files[0];
     const mime = document.getElementById('conv-format').value;
     const status = document.getElementById('status-conv');
+    if (!file) return alert('Please select an image.');
+    const ext = mime.split('/')[1];
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = img.width; canvas.height = img.height;
+      canvas.getContext('2d').drawImage(img, 0, 0);
+      canvas.toBlob(blob => {
+        triggerDownload(blob, `converted_image.${ext}`);
+        status.textContent = `✅ Converted to .${ext.toUpperCase()}!`;
+      }, mime, 0.92);
+    };
+    img.src = URL.createObjectURL(file);
+  }
+</script>
+</body>
+</html>
