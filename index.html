@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free All-in-One Document & Image Converter | PDF, JPG, PNG, Exam Resizer</title>
+  <meta name="description" content="Free online tool to convert Images to PDF, Merge PDFs, convert JPG/PNG/WEBP, and compress photos under 50KB for SSC, UPSC & Passport forms. 100% private browser conversion." />
+  <script src="https://unpkg.com"></script>
+  <script src="https://telegram.org"></script>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: #f3f5f9; color: #1e293b; }
+    header { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; padding: 24px 16px; text-align: center; }
+    header h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    header p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
+    .container { max-width: 720px; margin: 20px auto; padding: 0 14px; }
+    .ad-box { background: #e2e8f0; border: 1px dashed #94a3b8; border-radius: 8px; padding: 14px; text-align: center; color: #64748b; font-size: 0.85rem; margin-bottom: 18px; }
+    .tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 18px; }
+    @media (min-width: 600px) { .tabs { grid-template-columns: repeat(4, 1fr); } }
+    .tab-btn { background: #fff; border: 2px solid #cbd5e1; padding: 12px 8px; border-radius: 10px; font-weight: 600; cursor: pointer; color: #334155; transition: 0.2s; }
+    .tab-btn.active { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; }
+    .card { background: #fff; border-radius: 14px; padding: 22px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); display: none; }
+    .card.active { display: block; }
+    .card h2 { margin-top: 0; font-size: 1.2rem; color: #0f172a; }
+    .drop-area { border: 2px dashed #93c5fd; background: #f8fafc; border-radius: 12px; padding: 24px; text-align: center; margin: 14px 0; }
+    input[type="file"], select, input[type="number"] { width: 100%; padding: 10px; margin-top: 8px; border: 1px solid #cbd5e1; border-radius: 8px; }
+    .action-btn { width: 100%; background: #2563eb; color: #fff; border: none; padding: 14px; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 12px; }
+    .action-btn:hover { background: #1d4ed8; }
+    .status { margin-top: 12px; font-weight: 600; color: #059669; text-align: center; }
+    .promo-banner { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 12px; padding: 14px; text-align: center; margin-top: 20px; }
+    .promo-banner a { color: #b45309; font-weight: 700; text-decoration: none; }
+    footer { text-align: center; padding: 20px; font-size: 0.85rem; color: #64748b; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>⚡ Free All-in-One File & Photo Converter</h1>
+  <p>Fast, 100% Free & Private — Files convert right inside your browser!</p>
+</header>
+
+<div class="container">
+  <!-- TOP AD SLOT: Paste Monetag / Adsterra / AdSense script here later -->
+  <div class="ad-box" id="ad-slot-top">Advertisement Space (Ready for Ad Network Code)</div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab('img2pdf', this)">🖼️ Images → PDF</button>
+    <button class="tab-btn" onclick="openTab('mergepdf', this)">📑 Merge PDFs</button>
+    <button class="tab-btn" onclick="openTab('compress', this)">🇮🇳 <50KB Exam Photo</button>
+    <button class="tab-btn" onclick="openTab('imgconv', this)">🔄 JPG / PNG / WEBP</button>
+  </div>
+
+  <!-- TOOL 1: IMAGES TO PDF -->
+  <div id="img2pdf" class="card active">
+    <h2>Convert Multiple Images to Single PDF</h2>
+    <p>Select one or more JPG/PNG photos to combine into a clean PDF document.</p>
+    <div class="drop-area">
+      <input type="file" id="img2pdf-files" accept="image/png, image/jpeg" multiple />
+    </div>
+    <button class="action-btn" onclick="convertImagesToPdf()">Convert & Download PDF</button>
+    <div class="status" id="status-img2pdf"></div>
+  </div>
+
+  <!-- TOOL 2: MERGE PDFS -->
+  <div id="mergepdf" class="card">
+    <h2>Merge Multiple PDF Files into One</h2>
+    <p>Select 2 or more PDF files to combine them into a single PDF instantly.</p>
+    <div class="drop-area">
+      <input type="file" id="merge-files" accept="application/pdf" multiple />
+    </div>
+    <button class="action-btn" onclick="mergePdfs()">Merge & Download PDF</button>
+    <div class="status" id="status-merge"></div>
+  </div>
+
+  <!-- TOOL 3: <50KB EXAM PHOTO COMPRESSOR -->
+  <div id="compress" class="card">
+    <h2>Compress Photo Under Target KB (SSC / UPSC / Forms)</h2>
+    <p>Shrink large camera photos to exact KB limits required by online government portals.</p>
+    <div class="drop-area">
+      <input type="file" id="comp-file" accept="image/*" />
+      <label style="display:block; margin-top:12px; font-weight:600;">Target Max Size (KB):</label>
+      <input type="number" id="target-kb" value="45" min="10" max="500" />
+    </div>
+    <button class="action-btn" onclick="compressImage()">Compress & Download JPG</button>
+    <div class="status" id="status-comp"></div>
+  </div>
+
+  <!-- TOOL 4: IMAGE FORMAT CONVERTER -->
+  <div id="imgconv" class="card">
+    <h2>Convert Image Format (JPG ↔ PNG ↔ WEBP)</h2>
+    <p>Switch any image between PNG, JPG, and WEBP formats with zero quality loss.</p>
+    <div class="drop-area">
+      <input type="file" id="conv-file" accept="image/*" />
+      <label style="display:block; margin-top:12px; font-weight:600;">Convert To:</label>
+      <select id="conv-format">
+        <option value="image/png">PNG (.png)</option>
+        <option value="image/jpeg">JPG (.jpg)</option>
+        <option value="image/webp">WEBP (.webp)</option>
+      </select>
+    </div>
+    <button class="action-btn" onclick="convertImageFormat()">Convert & Download</button>
+    <div class="status" id="status-conv"></div>
+  </div>
+
+  <!-- CROSS-PROMOTION TO YOUR PAID TELEGRAM BOT -->
+  <div class="promo-banner">
+    ✨ Need AI Background Removal + White Studio Background + Name/Date Strip?<br/>
+    <a href="https://t.me" target="_blank">👉 Open @digital_store_99_bot on Telegram</a>
+  </div>
+
+  <!-- BOTTOM AD SLOT -->
+  <div class="ad-box" id="ad-slot-bottom" style="margin-top:18px;">Advertisement Space</div>
+</div>
+
+<footer>
+  100% Free Client-Side Converter • No files are uploaded to any server.
+</footer>
+
+<script>
+  if (window.Telegram && window.Telegram.WebApp) {
+    window.Telegram.WebApp.ready();
+    window.Telegram.WebApp.expand();
+  }
+
+  function openTab(id, btn) {
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function triggerDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  async function convertImagesToPdf() {
+    const files = document.getElementById('img2pdf-files').files;
+    const status = document.getElementById('status-img2pdf');
+    if (!files.length) return alert('Please select at least one image.');
+    status.textContent = 'Creating PDF...';
+    const pdfDoc = await PDFLib.PDFDocument.create();
+    for (const file of files) {
+      const bytes = await file.arrayBuffer();
+      const img = file.type === 'image/png' ? await pdfDoc.embedPng(bytes) : await pdfDoc.embedJpg(bytes);
+      const page = pdfDoc.addPage([img.width, img.height]);
+      page.drawImage(img, { x: 0, y: 0, width: img.width, height: img.height });
+    }
+    const pdfBytes = await pdfDoc.save();
+    triggerDownload(new Blob([pdfBytes], { type: 'application/pdf' }), 'converted_images.pdf');
+    status.textContent = '✅ PDF Downloaded!';
+  }
+
+  async function mergePdfs() {
+    const files = document.getElementById('merge-files').files;
+    const status = document.getElementById('status-merge');
+    if (files.length < 2) return alert('Please select at least 2 PDF files.');
+    status.textContent = 'Merging PDFs...';
+    const merged = await PDFLib.PDFDocument.create();
+    for (const file of files) {
+      const bytes = await file.arrayBuffer();
+      const doc = await PDFLib.PDFDocument.load(bytes);
+      const pages = await merged.copyPages(doc, doc.getPageIndices());
+      pages.forEach(p => merged.addPage(p));
+    }
+    const out = await merged.save();
+    triggerDownload(new Blob([out], { type: 'application/pdf' }), 'merged_document.pdf');
+    status.textContent = '✅ Merged PDF Downloaded!';
+  }
+
+  function compressImage() {
+    const file = document.getElementById('comp-file').files[0];
+    const targetBytes = parseInt(document.getElementById('target-kb').value) * 1024;
+    const status = document.getElementById('status-comp');
+    if (!file) return alert('Please select a photo.');
+    status.textContent = 'Compressing...';
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      let w = img.width, h = img.height;
+      if (w > 800) { h = Math.round(h * (800 / w)); w = 800; }
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+
+      let quality = 0.85;
+      function attempt() {
+        canvas.toBlob(blob => {
+          if (blob.size <= targetBytes || quality <= 0.15) {
+            triggerDownload(blob, 'compressed_exam_photo.jpg');
+            status.textContent = `✅ Done! Final Size: ${(blob.size / 1024).toFixed(1)} KB`;
+          } else {
+            quality -= 0.1;
+            attempt();
+          }
